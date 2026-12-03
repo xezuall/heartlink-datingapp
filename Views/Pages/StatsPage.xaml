@@ -1,0 +1,280 @@
+<Page x:Class="DatingApp.Views.Pages.StatsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+      Title="Статистика и симпатии"
+      Background="Transparent"
+      FontFamily="{StaticResource AppFont}">
+    <Grid Margin="30,12,30,26">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Заголовок -->
+        <Grid Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0" Margin="0,0,20,0">
+                <TextBlock Text="Статистика и симпатии" Style="{StaticResource PageTitleStyle}" />
+                <TextBlock Text="Ваша активность, взаимные симпатии и история просмотров в одном месте."
+                           Style="{StaticResource PageSubtitleStyle}"
+                           Margin="0,4,0,0" />
+            </StackPanel>
+
+            <ui:Button Grid.Column="1"
+                       Command="{Binding ResetHistoryCommand}"
+                       Appearance="Secondary"
+                       Height="42"
+                       CornerRadius="12"
+                       Padding="16,0"
+                       HorizontalAlignment="Right"
+                       VerticalAlignment="Top"
+                       ToolTip="Вернуть пропущенные анкеты в поиск. Лайки и мэтчи сохранятся">
+                <StackPanel Orientation="Horizontal">
+                    <ui:SymbolIcon Symbol="ArrowCounterclockwise24" FontSize="17" />
+                    <TextBlock Text="Сбросить историю" Margin="8,0,0,0" FontWeight="SemiBold" />
+                </StackPanel>
+            </ui:Button>
+        </Grid>
+
+        <!-- Карточки статистики -->
+        <UniformGrid Grid.Row="1" Columns="4" Margin="0,20,0,18">
+            <Border Style="{StaticResource SoftCardStyle}" Padding="18,16" Margin="0,0,12,0">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="46" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Border Width="42" Height="42" CornerRadius="13" Background="#26FF4E8C" VerticalAlignment="Top">
+                        <ui:SymbolIcon Symbol="Heart24" Filled="True" FontSize="20"
+                                       Foreground="{StaticResource BrandPinkBrush}"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <StackPanel Grid.Column="1" Margin="10,0,0,0">
+                        <TextBlock Text="{Binding LikesGiven}" FontSize="30" FontWeight="Bold" LineHeight="34" />
+                        <TextBlock Text="Лайков поставлено" FontSize="12.5" TextWrapping="Wrap" Foreground="{StaticResource TextMutedBrush}" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <Border Style="{StaticResource SoftCardStyle}" Padding="18,16" Margin="0,0,12,0">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="46" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Border Width="42" Height="42" CornerRadius="13" Background="#268B5CF6" VerticalAlignment="Top">
+                        <ui:SymbolIcon Symbol="People24" FontSize="21"
+                                       Foreground="#FFC4B5FD"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <StackPanel Grid.Column="1" Margin="10,0,0,0">
+                        <TextBlock Text="{Binding MutualMatches}" FontSize="30" FontWeight="Bold" LineHeight="34" />
+                        <TextBlock Text="Взаимных мэтчей" FontSize="12.5" TextWrapping="Wrap" Foreground="{StaticResource TextMutedBrush}" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <Border Style="{StaticResource SoftCardStyle}" Padding="18,16" Margin="0,0,12,0">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="46" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Border Width="42" Height="42" CornerRadius="13" Background="#1F5EEAD4" VerticalAlignment="Top">
+                        <ui:SymbolIcon Symbol="Chat24" FontSize="21"
+                                       Foreground="{StaticResource SuccessBrush}"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <StackPanel Grid.Column="1" Margin="10,0,0,0">
+                        <TextBlock Text="{Binding MessagesCount}" FontSize="30" FontWeight="Bold" LineHeight="34" />
+                        <TextBlock Text="Сообщений в диалогах" FontSize="12.5" TextWrapping="Wrap" Foreground="{StaticResource TextMutedBrush}" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <Border Style="{StaticResource SoftCardStyle}" Padding="18,16">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="46" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Border Width="42" Height="42" CornerRadius="13" Background="#24FFB86B" VerticalAlignment="Top">
+                        <ui:SymbolIcon Symbol="Dismiss24" FontSize="21"
+                                       Foreground="#FFFFC58A"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <StackPanel Grid.Column="1" Margin="10,0,0,0">
+                        <TextBlock Text="{Binding SkippedCount}" FontSize="30" FontWeight="Bold" LineHeight="34" />
+                        <TextBlock Text="Анкет пропущено" FontSize="12.5" TextWrapping="Wrap" Foreground="{StaticResource TextMutedBrush}" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </UniformGrid>
+
+        <!-- История просмотров -->
+        <Border Grid.Row="2" Style="{StaticResource SoftCardStyle}" Padding="0">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="1" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <Grid Grid.Row="0" Margin="20,16,20,14">
+                    <StackPanel>
+                        <TextBlock Text="Симпатии и история" FontSize="18" FontWeight="SemiBold" />
+                        <TextBlock Text="Ваши лайки и пропущенные анкеты. Пропуск можно вернуть в поиск."
+                                   FontSize="12"
+                                   Foreground="{StaticResource TextMutedBrush}"
+                                   Margin="0,3,0,0" />
+                    </StackPanel>
+
+                    <Border HorizontalAlignment="Right"
+                            VerticalAlignment="Center"
+                            Background="#1AFF4E8C"
+                            BorderBrush="#33FF4E8C"
+                            BorderThickness="1"
+                            CornerRadius="10"
+                            Padding="10,4">
+                        <TextBlock FontSize="12" Foreground="#FFFFC2D3">
+                            <Run Text="{Binding HistoryCount, Mode=OneWay}" />
+                            <Run Text=" записей" />
+                        </TextBlock>
+                    </Border>
+                </Grid>
+
+                <Border Grid.Row="1" Background="{StaticResource StrokeBrush}" />
+
+                <ListBox Grid.Row="2"
+                         ItemsSource="{Binding History}"
+                         Background="Transparent"
+                         BorderThickness="0"
+                         Padding="10,8,10,10"
+                         HorizontalContentAlignment="Stretch"
+                         ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                         ScrollViewer.VerticalScrollBarVisibility="Auto"
+                         Visibility="{Binding HasHistory, Converter={StaticResource BoolToVisibility}}">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Border Background="#0CFFFFFF"
+                                    BorderBrush="#14FFFFFF"
+                                    BorderThickness="1"
+                                    CornerRadius="14"
+                                    Padding="12,10"
+                                    Margin="4,2">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="52" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="110" />
+                                        <ColumnDefinition Width="140" />
+                                        <ColumnDefinition Width="105" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <Ellipse Width="46" Height="46" VerticalAlignment="Center">
+                                        <Ellipse.Fill>
+                                            <ImageBrush ImageSource="{Binding TargetUser.PhotoPath, Converter={StaticResource PhotoConverter}}"
+                                                        Stretch="UniformToFill" />
+                                        </Ellipse.Fill>
+                                    </Ellipse>
+
+                                    <StackPanel Grid.Column="1" Margin="10,0,10,0" VerticalAlignment="Center">
+                                        <TextBlock FontSize="14.5" FontWeight="SemiBold" TextTrimming="CharacterEllipsis">
+                                            <Run Text="{Binding TargetUser.Name, Mode=OneWay}" />
+                                            <Run Text="," />
+                                            <Run Text="{Binding TargetUser.Age, Mode=OneWay}" />
+                                        </TextBlock>
+                                        <StackPanel Orientation="Horizontal" Margin="0,2,0,0">
+                                            <ui:SymbolIcon Symbol="Location24" FontSize="12"
+                                                           Foreground="{StaticResource TextMutedBrush}" />
+                                            <TextBlock Text="{Binding TargetUser.City}"
+                                                       FontSize="12"
+                                                       Foreground="{StaticResource TextMutedBrush}"
+                                                       Margin="4,0,0,0" />
+                                        </StackPanel>
+                                    </StackPanel>
+
+                                    <Border Grid.Column="2"
+                                            HorizontalAlignment="Left"
+                                            VerticalAlignment="Center"
+                                            Background="{Binding ActionBackground}"
+                                            CornerRadius="9"
+                                            Padding="9,4">
+                                        <TextBlock Text="{Binding ActionText}"
+                                                   FontSize="11.5"
+                                                   FontWeight="SemiBold"
+                                                   Foreground="{Binding ActionForeground}" />
+                                    </Border>
+
+                                    <TextBlock Grid.Column="3"
+                                               Text="{Binding CreatedAtText}"
+                                               FontSize="11.5"
+                                               Foreground="{StaticResource TextMutedBrush}"
+                                               VerticalAlignment="Center"
+                                               HorizontalAlignment="Right"
+                                               Margin="0,0,12,0" />
+
+                                    <ui:Button Grid.Column="4"
+                                               Content="Вернуть"
+                                               Command="{Binding ReturnCommand}"
+                                               Appearance="Secondary"
+                                               Height="32"
+                                               CornerRadius="9"
+                                               Padding="12,0"
+                                               FontSize="12"
+                                               VerticalAlignment="Center"
+                                               HorizontalAlignment="Right"
+                                               Visibility="{Binding CanReturn, Converter={StaticResource BoolToVisibility}}" />
+
+                                    <StackPanel Grid.Column="4"
+                                                Orientation="Horizontal"
+                                                HorizontalAlignment="Right"
+                                                VerticalAlignment="Center"
+                                                Visibility="{Binding CanReturn, Converter={StaticResource InverseBoolToVisibility}}">
+                                        <ui:SymbolIcon Symbol="Checkmark24" FontSize="13"
+                                                       Foreground="{StaticResource BrandPinkBrush}" />
+                                        <TextBlock Text="В симпатиях"
+                                                   FontSize="11.5"
+                                                   Foreground="{StaticResource TextMutedBrush}"
+                                                   Margin="4,0,0,0" />
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+
+                <StackPanel Grid.Row="2"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            Visibility="{Binding HasHistory, Converter={StaticResource InverseBoolToVisibility}}">
+                    <Border Width="90" Height="90" CornerRadius="28"
+                            Background="#14FFFFFF"
+                            BorderBrush="{StaticResource StrokeBrush}"
+                            BorderThickness="1"
+                            HorizontalAlignment="Center">
+                        <ui:SymbolIcon Symbol="History24" FontSize="38"
+                                       Foreground="{StaticResource TextMutedBrush}"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <TextBlock Text="Пока нет оценённых анкет"
+                               FontSize="21"
+                               FontWeight="SemiBold"
+                               HorizontalAlignment="Center"
+                               Margin="0,16,0,0" />
+                    <TextBlock Text="Поставьте лайк или пропустите анкету — она появится здесь."
+                               FontSize="13"
+                               Foreground="{StaticResource TextMutedBrush}"
+                               TextAlignment="Center"
+                               Margin="0,6,0,0" />
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</Page>
